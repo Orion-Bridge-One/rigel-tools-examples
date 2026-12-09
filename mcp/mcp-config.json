@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "rigel-tools": {
+      "url": "https://mcp.apify.com?tools=rigel-tools/audio-video-transcriber,rigel-tools/video-frame-extractor,rigel-tools/image-ocr,rigel-tools/document-to-markdown"
+    }
+  }
+}
