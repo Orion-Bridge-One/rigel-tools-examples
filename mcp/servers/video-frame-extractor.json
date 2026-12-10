@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Orion-Bridge-One/video-frame-extractor",
+  "title": "Video Frame Extractor",
+  "description": "Extract frames from a video at set times or intervals as images. Pay per frame.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Orion-Bridge-One/rigel-tools-examples",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/rigel-tools/video-frame-extractor",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=rigel-tools/video-frame-extractor"
+    }
+  ]
+}
