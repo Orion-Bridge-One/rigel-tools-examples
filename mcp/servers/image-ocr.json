@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Orion-Bridge-One/image-ocr",
+  "title": "Image OCR",
+  "description": "Extract text from images and scans (OCR), returns plain text per image. Pay per image.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Orion-Bridge-One/rigel-tools-examples",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/rigel-tools/image-ocr",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=rigel-tools/image-ocr"
+    }
+  ]
+}
