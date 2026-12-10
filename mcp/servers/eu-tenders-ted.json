@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Orion-Bridge-One/eu-tenders-ted",
+  "title": "EU Public Tenders (TED)",
+  "description": "Search EU public tenders on TED by keyword, CPV code, country and date. Official API.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Orion-Bridge-One/rigel-tools-examples",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/rigel-tools/eu-tenders-ted",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=rigel-tools/eu-tenders-ted"
+    }
+  ]
+}
