@@ -1,0 +1,307 @@
+{
+  "name": "Get Slack alerts and a Google Sheets log for new 1–2★ App Store reviews",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Get alerts for bad App Store reviews\n\n**Who it's for:** app teams, indie developers and ASO/support people who want to see 1–2★ reviews the day they land, in every country you care about.\n\n**How it works**\n1. Every morning the schedule starts the run.\n2. *Config* holds your App Store app ids, countries and star filter.\n3. The HTTP Request node runs the Apify Actor `rigel-tools/app-store-data` (official Apple review feeds, no scraping of pages) and gets the last few days of reviews with 1–2 stars.\n4. *Skip already sent* remembers review ids between runs, so each review is posted once.\n5. Each review is formatted and posted to Slack, and appended to a Google Sheet as a log.\n\n**Setup (5 min)**\n1. Create a free Apify account and copy your API token (Apify Console → Settings → API & Integrations).\n2. In n8n add a **Header Auth** credential: name `Authorization`, value `Bearer YOUR_TOKEN`, and pick it in *Run Apify Actor*.\n3. Edit *Config*: app ids (the number after `id` in the App Store link), countries, max stars.\n4. Connect Slack and choose a channel; connect Google Sheets and pick a sheet with columns `date, appId, country, rating, title, text, appVersion, reviewId`.\n\n**Cost:** pay-per-result on Apify, $0.0002 per review (+$0.00005 per run). Apify's free plan includes monthly credit.",
+        "height": 620,
+        "width": 520,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -780,
+        -240
+      ],
+      "id": "6a434711-acbe-4b38-82b1-c03cfd27db11",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "### Config\n- `apps`: App Store ids, e.g. `1232780281` (Notion). Links work too.\n- `countries`: two-letter codes. Apple shows different reviews per country.\n- `maxRating`: 2 = only 1★ and 2★ reviews.\n- `sinceDays`: how far back to look. 3 is safe for a daily run: Apple's feed can show a review a day or two late, and *Skip already sent* drops repeats.",
+        "height": 300,
+        "width": 300,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -260
+      ],
+      "id": "a9f44b28-ef1c-48ea-a187-b5250d6ac2dd",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -220,
+        80
+      ],
+      "id": "62d179d5-45ca-445b-b908-db8afbca8754",
+      "name": "Every morning"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64000b4f-a3bf-442a-a2f2-63d6adcb9125",
+              "name": "apps",
+              "value": "=[\"1232780281\"]",
+              "type": "array"
+            },
+            {
+              "id": "0917939d-599e-481e-9651-a36ad70429e0",
+              "name": "countries",
+              "value": "=[\"us\",\"gb\",\"de\"]",
+              "type": "array"
+            },
+            {
+              "id": "523535bc-7736-4390-801f-6765f44ae2e1",
+              "name": "maxRating",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "87e264d8-b671-42a8-8b85-0ff327cd6830",
+              "name": "sinceDays",
+              "value": 3,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        80
+      ],
+      "id": "e707126b-5b59-4b67-8f9f-4ac629fd10ce",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rigel-tools~app-store-data/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ apps: $json.apps, countries: $json.countries, includeAppDetails: false, includeReviews: true, maxReviewsPerAppPerCountry: 500, reviewSort: 'mostrecent', maxRating: $json.maxRating, reviewsSince: $now.minus({ days: $json.sinceDays }).toFormat('yyyy-MM-dd') }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        80
+      ],
+      "id": "54d13374-c056-4bb3-beb6-bd9defa84f28",
+      "name": "Run Apify Actor"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "8e79c68d-5ee6-40a9-9d75-2f33d5ef2c98",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        80
+      ],
+      "id": "ac278a39-6f65-421c-8c5f-09e891a473e7",
+      "name": "Only reviews"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "text": "={{ '⭐'.repeat($json.rating) }} *{{ $json.title }}* — app {{ $json.appId }} ({{ $json.country.toUpperCase() }}, v{{ $json.appVersion }})\n>{{ $json.text }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        900,
+        -20
+      ],
+      "id": "b09e905d-ba6d-47fd-90f0-0a07be6de648",
+      "name": "Post to Slack"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $json.date }}",
+            "appId": "={{ $json.appId }}",
+            "country": "={{ $json.country }}",
+            "rating": "={{ $json.rating }}",
+            "title": "={{ $json.title }}",
+            "text": "={{ $json.text }}",
+            "appVersion": "={{ $json.appVersion }}",
+            "reviewId": "={{ $json.reviewId }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        900,
+        180
+      ],
+      "id": "56eed930-d656-41e7-ac54-382d589d0093",
+      "name": "Log to Google Sheets"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.reviewId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        660,
+        80
+      ],
+      "id": "7a55ee49-e49d-4735-9480-e1b9263f0b86",
+      "name": "Skip already sent"
+    }
+  ],
+  "connections": {
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Only reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only reviews": {
+      "main": [
+        [
+          {
+            "node": "Skip already sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip already sent": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
