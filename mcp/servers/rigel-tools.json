@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Orion-Bridge-One/rigel-tools",
+  "title": "Rigel Tools",
+  "description": "14 data tools for AI agents: PDF to Markdown, OCR, transcripts, jobs, SEC, App Store, HN.",
+  "repository": {
+    "url": "https://github.com/Orion-Bridge-One/rigel-tools-examples",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rigel-tools-mcp.george2783.workers.dev/mcp"
+    }
+  ]
+}
