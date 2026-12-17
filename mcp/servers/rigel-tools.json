@@ -7,11 +7,11 @@
     "url": "https://github.com/Orion-Bridge-One/rigel-tools-examples",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://rigel-tools-mcp.george2783.workers.dev/mcp"
+      "url": "https://rigel-tools-mcp.pages.dev/mcp"
     }
   ]
 }
