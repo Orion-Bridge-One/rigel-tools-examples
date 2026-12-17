@@ -24,7 +24,7 @@ One row per review — see [`sample-output.json`](sample-output.json) (real rows
 - **AI agents (MCP):** `https://mcp.apify.com?tools=rigel-tools/app-store-data`, or the open-source [rigel-tools-mcp](https://github.com/Orion-Bridge-One/rigel-tools-mcp).
 
 ## Cost
-$0.0002 per review + $0.00005 per run. 200 bad reviews ≈ $0.04. Summary rows and failed lookups are free. Apify pay-per-event pricing applies.
+$0.0001 per review + $0.00005 per run. 200 bad reviews ≈ $0.02. Summary rows and failed lookups are free. Apify pay-per-event pricing applies.
 
 ## Limits
 Apple publishes at most 500 most-recent reviews per app, country and sort order; the feed can lag 1–2 days.
