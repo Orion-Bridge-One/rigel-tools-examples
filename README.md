@@ -12,6 +12,14 @@ Ready-to-run examples for pay-per-result tools on Apify. There is no subscriptio
 | [Read many blogs and news feeds into one table](https://apify.com/rigel-tools/rss-feed-reader/examples/read-many-blogs-and-news-feeds-into-one-table) | Last 7 days of posts from 4 tech sites |
 | [Track mentions of your brand on Hacker News](https://apify.com/rigel-tools/hacker-news-monitor/examples/track-mentions-of-your-brand-on-hacker-news) | Stories and comments from the last 24 hours |
 
+## Step-by-step guides
+
+- [EU tender alerts: only new public tenders, every day](eu-tender-alerts/)
+- [Bad App Store reviews in Slack](app-store-bad-reviews/)
+- [Hacker News mentions of your product](hacker-news-mentions/)
+- [PDF to Markdown for RAG and LLMs](pdf-to-markdown-rag/)
+- [Transcribe podcast episodes from an Apple Podcasts link](podcast-transcripts/)
+
 ## All tools
 
 | Tool | What it does | Price |
@@ -58,8 +66,6 @@ Remote MCP server with 14 of these tools: `https://rigel-tools-mcp.pages.dev/mcp
 - "Get this week's 1–2 star reviews of Notion in the US and UK and group them by problem."
 - "List open remote engineering jobs at stripe and ashby:ramp posted in the last 7 days."
 - "Is launchkit free as .com, .io or .ai?"
-
-More: [App Store bad reviews example](app-store-bad-reviews/).
 
 ## Questions and bugs
 Open an issue here or on the Actor's Issues tab on Apify.
