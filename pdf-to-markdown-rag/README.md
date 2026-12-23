@@ -25,10 +25,14 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
 A ready script is in [`python/pdf_to_markdown.py`](../python/pdf_to_markdown.py), and a Node.js one in [`javascript/pdf-to-markdown.mjs`](../javascript/pdf-to-markdown.mjs).
 
 ## What to expect
-In our test, a 117-page PDF gave 35,299 words of Markdown with 13 tables kept as tables. No page needed OCR.
+Tables become Markdown tables. A header that sits on several levels becomes one name per column, for example `Results / Accuracy`, so a number keeps its full label when the table is cut into chunks.
+
+Real outputs are in [`examples.md`](examples.md).
+
+We measured it on 40 public US government reports from the [ICDAR 2013 table set](https://github.com/camelot-dev/camelot/tree/master/tests/files/tabula/icdar2013-dataset), on the first run, before any fix made for those files: it found 75 of 80 tables and kept 94% of the links between neighbouring numbers. It also drew 3 tables on 54 pages that have none. So check important numbers against the PDF.
 
 ## Cost
-$0.001 per page, $0.005 per page that needs OCR, $0.00005 per run. That 117-page file costs about $0.12.
+$0.001 per page, $0.005 per page that needs OCR, $0.00005 per run. A 117-page file costs about $0.12.
 
 ## Limits
-The file must be at a public link. Password-protected PDFs are not supported. Complex layouts, such as forms and multi-column papers, can need a manual check.
+The file must be at a public link. Password-protected PDFs are not supported. Complex layouts, such as forms and multi-column papers, can need a manual check. Tables without ruling lines are recognised only when they have columns of numbers. Tables on scanned pages come out as text, and pages turned sideways are not supported.
